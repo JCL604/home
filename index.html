@@ -297,7 +297,7 @@
                         </span>
                         <span class="text-2xl font-bold text-blue-600">$299</span>
                     </div>
-                    <button onclick="enrollCourse('Full Stack')" class="w-full bg-blue-600 text-white py-3 rounded-xl font-medium hover:bg-blue-700 transition">
+                    <button onclick="enrollCourse('Full Stack Development')" class="w-full bg-blue-600 text-white py-3 rounded-xl font-medium hover:bg-blue-700 transition">
                         <i class="fas fa-shopping-cart mr-2"></i> Enroll Now
                     </button>
                 </div>
@@ -561,7 +561,7 @@
                         </div>
                         <div>
                             <h4 class="font-bold">Our Location</h4>
-                            <p>140km Tech Street,  Kigali=>Mahama</p>
+                            <p>140km Tech Street, Kigali => Mahama</p>
                         </div>
                     </div>
                     <div class="flex items-start">
@@ -605,7 +605,7 @@
             
             <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl">
                 <h3 class="text-2xl font-bold mb-6">Send us a Message</h3>
-                <form id="contactForm">
+                <form id="contactForm" onsubmit="event.preventDefault(); sendMessage();">
                     <div class="mb-6">
                         <input type="text" id="name" placeholder="Your Name" 
                                class="w-full p-4 rounded-xl bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white">
@@ -627,7 +627,7 @@
                         <textarea id="message" rows="4" placeholder="Your Message" 
                                   class="w-full p-4 rounded-xl bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white"></textarea>
                     </div>
-                    <button type="button" onclick="sendMessage()" class="w-full bg-white text-blue-600 py-4 rounded-xl font-bold text-lg hover:bg-gray-100 hover-lift">
+                    <button type="submit" class="w-full bg-white text-blue-600 py-4 rounded-xl font-bold text-lg hover:bg-gray-100 hover-lift">
                         <i class="fas fa-paper-plane mr-2"></i> Send Message
                     </button>
                 </form>
@@ -639,11 +639,242 @@
 <!-- ================= FOOTER ================= -->
 <footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
     <div class="max-w-7xl mx-auto px-6">
-        <div class="grid md:grid-cols-4 gap-12 mb-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
             <!-- Company Info -->
             <div>
                 <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
                     <i class="fas fa-code mr-3 text-blue-400"></i>Programix
                 </h3>
-                <p class="mb-6">
-                    Transforming lives through coding education. Join thousands who have <br>&copy;This website created by Senior developer Jeanclaude TUYISHIMIRE
+                <p class="mb-4 text-gray-400">
+                    Transforming lives through coding education. Join thousands of successful graduates who have launched their tech careers with us.
+                </p>
+                <p class="text-sm text-gray-500">
+                    © 2025 Programix. All rights reserved.<br>
+                    Created by Senior Developer Jeanclaude TUYISHIMIRE
+                </p>
+            </div>
+            
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-6">Quick Links</h4>
+                <ul class="space-y-3">
+                    <li><a href="#home" class="footer-link hover:text-blue-400 transition"><i class="fas fa-chevron-right mr-2 text-xs"></i>Home</a></li>
+                    <li><a href="#about" class="footer-link hover:text-blue-400 transition"><i class="fas fa-chevron-right mr-2 text-xs"></i>About Us</a></li>
+                    <li><a href="#courses" class="footer-link hover:text-blue-400 transition"><i class="fas fa-chevron-right mr-2 text-xs"></i>Courses</a></li>
+                    <li><a href="#features" class="footer-link hover:text-blue-400 transition"><i class="fas fa-chevron-right mr-2 text-xs"></i>Features</a></li>
+                    <li><a href="#projects" class="footer-link hover:text-blue-400 transition"><i class="fas fa-chevron-right mr-2 text-xs"></i>Projects</a></li>
+                    <li><a href="#testimonials" class="footer-link hover:text-blue-400 transition"><i class="fas fa-chevron-right mr-2 text-xs"></i>Testimonials</a></li>
+                    <li><a href="#contact" class="footer-link hover:text-blue-400 transition"><i class="fas fa-chevron-right mr-2 text-xs"></i>Contact</a></li>
+                </ul>
+            </div>
+            
+            <!-- Support -->
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-6">Support</h4>
+                <ul class="space-y-3">
+                    <li><a href="#" class="footer-link hover:text-blue-400 transition"><i class="fas fa-question-circle mr-2"></i>FAQ</a></li>
+                    <li><a href="#" class="footer-link hover:text-blue-400 transition"><i class="fas fa-life-ring mr-2"></i>Help Center</a></li>
+                    <li><a href="#" class="footer-link hover:text-blue-400 transition"><i class="fas fa-shield-alt mr-2"></i>Privacy Policy</a></li>
+                    <li><a href="#" class="footer-link hover:text-blue-400 transition"><i class="fas fa-file-contract mr-2"></i>Terms of Service</a></li>
+                    <li><a href="#" class="footer-link hover:text-blue-400 transition"><i class="fas fa-envelope mr-2"></i>Support@programix.com</a></li>
+                </ul>
+            </div>
+            
+            <!-- Social & Newsletter -->
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-6">Connect With Us</h4>
+                <div class="flex flex-wrap gap-3 mb-8">
+                    <a href="https://facebook.com" target="_blank" class="social-icon bg-gray-800 hover:bg-blue-600">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" class="social-icon bg-gray-800 hover:bg-blue-400">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" class="social-icon bg-gray-800 hover:bg-pink-600">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="social-icon bg-gray-800 hover:bg-blue-700">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://youtube.com" target="_blank" class="social-icon bg-gray-800 hover:bg-red-600">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://github.com" target="_blank" class="social-icon bg-gray-800 hover:bg-gray-600">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://discord.com" target="_blank" class="social-icon bg-gray-800 hover:bg-indigo-500">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                    <a href="https://tiktok.com" target="_blank" class="social-icon bg-gray-800 hover:bg-black">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+                <h4 class="text-lg font-semibold text-white mb-4">Subscribe to Newsletter</h4>
+                <div class="flex flex-col space-y-3">
+                    <input type="email" id="newsletterEmail" placeholder="Your email" class="px-4 py-3 bg-gray-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white">
+                    <button onclick="subscribeNewsletter()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition">
+                        <i class="fas fa-paper-plane mr-2"></i>Subscribe
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom bar -->
+        <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
+            <p>Made with <i class="fas fa-heart text-red-500"></i> by Jeanclaude TUYISHIMIRE | Senior Developer</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Back to Top Button -->
+<button id="backToTop" onclick="scrollToTop()" class="fixed bottom-8 right-8 bg-blue-600 text-white w-12 h-12 rounded-full shadow-lg hover:bg-blue-700 transition flex items-center justify-center">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- JavaScript -->
+<script>
+    // ================= MOBILE MENU TOGGLE =================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking a link
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+    });
+
+    // ================= BACK TO TOP BUTTON =================
+    const backToTop = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 500) {
+            backToTop.classList.add('show');
+        } else {
+            backToTop.classList.remove('show');
+        }
+    });
+
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ================= BUTTON FUNCTIONS =================
+    function joinNow() {
+        // Redirect to signup page (demo: alert)
+        alert('Welcome to Programix! You will be redirected to the registration page.');
+        window.location.href = '#'; // Replace with actual signup link
+    }
+
+    function startLearning() {
+        alert('Start your free learning journey! Check out our courses below.');
+        document.getElementById('courses').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function exploreCourses() {
+        document.getElementById('courses').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function enrollCourse(courseName) {
+        alert(`You have selected to enroll in ${courseName}. Redirecting to checkout...`);
+        // In a real app, redirect to payment page
+    }
+
+    function viewAllCourses() {
+        alert('Viewing all courses (demo).');
+        document.getElementById('courses').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function viewAllProjects() {
+        alert('Viewing all projects (demo).');
+        document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function sendMessage() {
+        const name = document.getElementById('name')?.value;
+        const email = document.getElementById('email')?.value;
+        const course = document.getElementById('course')?.value;
+        const message = document.getElementById('message')?.value;
+
+        if (!name || !email || !message) {
+            alert('Please fill in all required fields (name, email, message).');
+            return;
+        }
+
+        // Simple email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            alert('Please enter a valid email address.');
+            return;
+        }
+
+        alert(`Thank you ${name}! Your message has been sent. We'll get back to you soon.`);
+        // Reset form
+        document.getElementById('contactForm').reset();
+    }
+
+    function subscribeNewsletter() {
+        const email = document.getElementById('newsletterEmail').value;
+        if (!email) {
+            alert('Please enter your email address.');
+            return;
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            alert('Please enter a valid email address.');
+            return;
+        }
+        alert(`Thank you for subscribing with ${email}! You'll receive our latest updates.`);
+        document.getElementById('newsletterEmail').value = '';
+    }
+
+    // ================= SEARCH FUNCTIONALITY =================
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) {
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const query = searchInput.value.trim();
+                if (query) {
+                    alert(`Searching for: "${query}". (Demo functionality)`);
+                    // In a real app, redirect to search results page
+                }
+            }
+        });
+    }
+
+    // Mobile search
+    const mobileSearchInput = document.querySelector('#mobileMenu input[type="text"]');
+    if (mobileSearchInput) {
+        mobileSearchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const query = mobileSearchInput.value.trim();
+                if (query) {
+                    alert(`Searching for: "${query}". (Demo functionality)`);
+                }
+            }
+        });
+    }
+
+    // ================= SMOOTH SCROLL FOR ALL ANCHOR LINKS =================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // ================= DEMO: SOCIAL LINKS OPEN IN NEW TAB =================
+    // (already handled by target="_blank" in HTML)
+
+    console.log('Programix website loaded with \full JavaScript!');
+</script>
+
+</body>
+</html>
