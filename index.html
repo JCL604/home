@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programix | Learn Coding Online</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS for animations -->
+    <style>
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Hover animations */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Social icon animations */
+        .social-icon {
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.2);
+        }
+        
+        /* Pulse animation for CTA buttons */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+        
+        .pulse-btn {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Newsletter form focus */
+        .newsletter-input:focus {
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.5);
+        }
+        
+        /* Course card styling */
+        .course-card {
+            border-top: 4px solid #3b82f6;
+        }
+        
+        /* Footer styling */
+        .footer-link {
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: #60a5fa;
+            transform: translateX(5px);
+        }
+        
+        /* Back to top button */
+        #backToTop {
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+        
+        #backToTop.show {
+            opacity: 1;
+        }
+        
+        /* Gradient backgrounds */
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        /* Testimonial card styling */
+        .testimonial-card {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 80px;
+            color: #3b82f6;
+            opacity: 0.2;
+            font-family: serif;
+        }
+        
+        /* Feature icon styling */
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="bg-white shadow-md fixed w-full z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <!-- Logo -->
+        <div class="flex items-center space-x-2">
+            <span class="text-2xl font-bold text-blue-600">
+                <i class="fas fa-code mr-2"></i>Programix
+            </span>
+        </div>
+
+        <!-- Search -->
+        <div class="hidden md:block flex-1 max-w-md mx-8">
+            <div class="relative">
+                <input type="text" id="searchInput" placeholder="Search courses..."
+                    class="w-full px-4 py-2 pl-10 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+            </div>
+        </div>
+
+        <!-- Menu -->
+        <ul class="hidden md:flex space-x-6 font-medium">
+            <li><a href="#home" class="hover:text-blue-600 flex items-center"><i class="fas fa-home mr-1"></i> Home</a></li>
+            <li><a href="#about" class="hover:text-blue-600 flex items-center"><i class="fas fa-info-circle mr-1"></i> About</a></li>
+            <li><a href="#courses" class="hover:text-blue-600 flex items-center"><i class="fas fa-book mr-1"></i> Courses</a></li>
+            <li><a href="#features" class="hover:text-blue-600 flex items-center"><i class="fas fa-star mr-1"></i> Features</a></li>
+            <li><a href="#projects" class="hover:text-blue-600 flex items-center"><i class="fas fa-project-diagram mr-1"></i> Projects</a></li>
+            <li><a href="#testimonials" class="hover:text-blue-600 flex items-center"><i class="fas fa-comments mr-1"></i> Testimonials</a></li>
+            <li><a href="#contact" class="hover:text-blue-600 flex items-center"><i class="fas fa-envelope mr-1"></i> Contact</a></li>
+            <li><button onclick="joinNow()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 flex items-center pulse-btn">
+                <i class="fas fa-user-plus mr-2"></i> Join Now
+            </button></li>
+        </ul>
+        
+        <!-- Mobile menu button -->
+        <button id="mobileMenuBtn" class="md:hidden text-gray-700">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+    </div>
+    
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden bg-white px-6 py-4 shadow-lg">
+        <div class="mb-4">
+            <input type="text" placeholder="Search courses..."
+                class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+        <ul class="space-y-4">
+            <li><a href="#home" class="block hover:text-blue-600"><i class="fas fa-home mr-2"></i> Home</a></li>
+            <li><a href="#about" class="block hover:text-blue-600"><i class="fas fa-info-circle mr-2"></i> About</a></li>
+            <li><a href="#courses" class="block hover:text-blue-600"><i class="fas fa-book mr-2"></i> Courses</a></li>
+            <li><a href="#features" class="block hover:text-blue-600"><i class="fas fa-star mr-2"></i> Features</a></li>
+            <li><a href="#projects" class="block hover:text-blue-600"><i class="fas fa-project-diagram mr-2"></i> Projects</a></li>
+            <li><a href="#testimonials" class="block hover:text-blue-600"><i class="fas fa-comments mr-2"></i> Testimonials</a></li>
+            <li><a href="#contact" class="block hover:text-blue-600"><i class="fas fa-envelope mr-2"></i> Contact</a></li>
+            <li><button onclick="joinNow()" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                <i class="fas fa-user-plus mr-2"></i> Join Now
+            </button></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section id="home" class="pt-32 pb-20 bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 text-white">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+            Learn Programming With <span class="text-yellow-300">Programix</span> 👨‍💻
+        </h1>
+        <p class="max-w-3xl mx-auto mb-10 text-xl opacity-90">
+            Your journey to becoming a professional software developer starts here.
+            Master in-demand technologies with hands-on projects and expert mentorship.
+        </p>
+        <div class="flex flex-col md:flex-row justify-center gap-4 mb-16">
+            <button onclick="startLearning()" class="bg-white text-blue-600 px-10 py-4 rounded-xl font-bold hover:bg-gray-100 hover-lift text-lg">
+                <i class="fas fa-play-circle mr-2"></i> Start Learning Free
+            </button>
+            <button onclick="exploreCourses()" class="bg-transparent border-2 border-white text-white px-10 py-4 rounded-xl font-bold hover:bg-white hover:text-blue-600 hover-lift text-lg">
+                <i class="fas fa-search mr-2"></i> Explore Courses
+            </button>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-10">
+            <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
+                <div class="text-4xl font-bold text-yellow-300">500+</div>
+                <div class="text-lg">Happy Students 👨‍🎓</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
+                <div class="text-4xl font-bold text-yellow-300">50+</div>
+                <div class="text-lg">Courses 📚</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
+                <div class="text-4xl font-bold text-yellow-300">24/7</div>
+                <div class="text-lg">Support 💬</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
+                <div class="text-4xl font-bold text-yellow-300">100%</div>
+                <div class="text-lg">Job Placement 🎯</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">About <span class="text-blue-600">Programix</span></h2>
+            <p class="text-gray-600 max-w-3xl mx-auto text-lg">
+                We're on a mission to make coding education accessible, engaging, and effective for everyone
+            </p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h3 class="text-2xl font-bold mb-6">Why Choose Programix? 🚀</h3>
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-graduation-cap text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Expert Instructors</h4>
+                            <p class="text-gray-600">Learn from industry professionals with 10+ years of experience</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-green-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-laptop-code text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Hands-on Projects</h4>
+                            <p class="text-gray-600">Build real-world applications and portfolio projects</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-purple-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-briefcase text-purple-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg mb-2">Career Support</h4>
+                            <p class="text-gray-600">Get job placement assistance and interview preparation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Coding Education" class="rounded-2xl shadow-2xl hover-lift">
+                <div class="absolute -bottom-6 -left-6 bg-blue-600 text-white p-6 rounded-2xl shadow-xl">
+                    <div class="text-3xl font-bold">5+ Years</div>
+                    <div>of Excellence</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= COURSES ================= -->
+<section id="courses" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">Our Featured Courses 🎯</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Master in-demand skills with our comprehensive curriculum</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8 mb-12">
+            <!-- Course 1 -->
+            <div class="bg-white rounded-2xl shadow-xl hover-lift course-card overflow-hidden">
+                <div class="p-8">
+                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-code text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Full Stack Development</h3>
+                    <p class="text-gray-600 mb-6">Master MERN stack with MongoDB, Express, React, and Node.js</p>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-medium">
+                            <i class="fas fa-clock mr-1"></i> 6 Months
+                        </span>
+                        <span class="text-2xl font-bold text-blue-600">$299</span>
+                    </div>
+                    <button onclick="enrollCourse('Full Stack')" class="w-full bg-blue-600 text-white py-3 rounded-xl font-medium hover:bg-blue-700 transition">
+                        <i class="fas fa-shopping-cart mr-2"></i> Enroll Now
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Course 2 -->
+            <div class="bg-white rounded-2xl shadow-xl hover-lift course-card overflow-hidden">
+                <div class="p-8">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fab fa-python text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Python & Data Science</h3>
+                    <p class="text-gray-600 mb-6">Learn Python, Machine Learning, and Data Analysis from scratch</p>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm font-medium">
+                            <i class="fas fa-clock mr-1"></i> 4 Months
+                        </span>
+                        <span class="text-2xl font-bold text-green-600">$249</span>
+                    </div>
+                    <button onclick="enrollCourse('Python & Data Science')" class="w-full bg-green-600 text-white py-3 rounded-xl font-medium hover:bg-green-700 transition">
+                        <i class="fas fa-shopping-cart mr-2"></i> Enroll Now
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Course 3 -->
+            <div class="bg-white rounded-2xl shadow-xl hover-lift course-card overflow-hidden">
+                <div class="p-8">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fas fa-mobile-alt text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Mobile App Development</h3>
+                    <p class="text-gray-600 mb-6">Build iOS & Android apps with React Native and Flutter</p>
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm font-medium">
+                            <i class="fas fa-clock mr-1"></i> 5 Months
+                        </span>
+                        <span class="text-2xl font-bold text-purple-600">$279</span>
+                    </div>
+                    <button onclick="enrollCourse('Mobile App Development')" class="w-full bg-purple-600 text-white py-3 rounded-xl font-medium hover:bg-purple-700 transition">
+                        <i class="fas fa-shopping-cart mr-2"></i> Enroll Now
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center">
+            <button onclick="viewAllCourses()" class="bg-white border-2 border-blue-600 text-blue-600 px-8 py-3 rounded-xl font-medium hover:bg-blue-50 hover-lift">
+                <i class="fas fa-list mr-2"></i> View All Courses
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">Why Programix Stands Out ✨</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">We provide everything you need to succeed in your coding journey</p>
+        </div>
+        
+        <div class="grid md:grid-cols-4 gap-8">
+            <div class="text-center p-8 bg-gradient-to-br from-blue-50 to-white rounded-2xl hover-lift">
+                <div class="feature-icon bg-blue-100 mx-auto mb-6">
+                    <i class="fas fa-video text-blue-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Live Interactive Classes</h3>
+                <p class="text-gray-600">Real-time coding sessions with Q&A</p>
+            </div>
+            
+            <div class="text-center p-8 bg-gradient-to-br from-green-50 to-white rounded-2xl hover-lift">
+                <div class="feature-icon bg-green-100 mx-auto mb-6">
+                    <i class="fas fa-project-diagram text-green-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Project-Based Learning</h3>
+                <p class="text-gray-600">Build 10+ real-world projects</p>
+            </div>
+            
+            <div class="text-center p-8 bg-gradient-to-br from-purple-50 to-white rounded-2xl hover-lift">
+                <div class="feature-icon bg-purple-100 mx-auto mb-6">
+                    <i class="fas fa-user-graduate text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">1:1 Mentorship</h3>
+                <p class="text-gray-600">Personalized guidance from experts</p>
+            </div>
+            
+            <div class="text-center p-8 bg-gradient-to-br from-yellow-50 to-white rounded-2xl hover-lift">
+                <div class="feature-icon bg-yellow-100 mx-auto mb-6">
+                    <i class="fas fa-certificate text-yellow-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Industry Certifications</h3>
+                <p class="text-gray-600">Recognized certificates for your resume</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="py-20 bg-gradient-to-r from-blue-50 to-indigo-50">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">Student Projects Showcase 🏆</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Real projects built by our students during their learning journey</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover-lift">
+                <div class="h-48 bg-gradient-to-r from-blue-400 to-blue-600 flex items-center justify-center">
+                    <i class="fas fa-shopping-cart text-white text-5xl"></i>
+                </div>
+                <div class="p-8">
+                    <h3 class="text-xl font-bold mb-3">E-Commerce Platform</h3>
+                    <p class="text-gray-600 mb-4">Full-featured online store with payment integration</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm">React</span>
+                        <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm">Node.js</span>
+                        <span class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-sm">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover-lift">
+                <div class="h-48 bg-gradient-to-r from-green-400 to-green-600 flex items-center justify-center">
+                    <i class="fas fa-chart-line text-white text-5xl"></i>
+                </div>
+                <div class="p-8">
+                    <h3 class="text-xl font-bold mb-3">Data Dashboard</h3>
+                    <p class="text-gray-600 mb-4">Interactive analytics dashboard with real-time data</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm">Python</span>
+                        <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm">Django</span>
+                        <span class="bg-indigo-100 text-indigo-600 px-3 py-1 rounded-full text-sm">Chart.js</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl overflow-hidden shadow-xl hover-lift">
+                <div class="h-48 bg-gradient-to-r from-purple-400 to-purple-600 flex items-center justify-center">
+                    <i class="fas fa-mobile-alt text-white text-5xl"></i>
+                </div>
+                <div class="p-8">
+                    <h3 class="text-xl font-bold mb-3">Fitness Tracker App</h3>
+                    <p class="text-gray-600 mb-4">Mobile application for workout tracking and nutrition</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm">React Native</span>
+                        <span class="bg-pink-100 text-pink-600 px-3 py-1 rounded-full text-sm">Firebase</span>
+                        <span class="bg-teal-100 text-teal-600 px-3 py-1 rounded-full text-sm">Redux</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-12">
+            <button onclick="viewAllProjects()" class="bg-blue-600 text-white px-8 py-3 rounded-xl font-medium hover:bg-blue-700 hover-lift">
+                <i class="fas fa-eye mr-2"></i> View All Projects
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">What Our Students Say ❤️</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">Join thousands of successful graduates who transformed their careers</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="testimonial-card p-8 shadow-lg">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-xl mr-4">
+                        SR
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg">Sarah Johnson</h4>
+                        <p class="text-gray-600">Software Engineer @ Google</p>
+                    </div>
+                </div>
+                <p class="text-gray-700 italic mb-6">
+                    "Programix changed my life! Within 6 months, I went from zero coding knowledge to landing my dream job at Google. The curriculum is perfectly structured!"
+                </p>
+                <div class="text-yellow-400">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+            
+            <div class="testimonial-card p-8 shadow-lg">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-green-400 to-green-600 flex items-center justify-center text-white font-bold text-xl mr-4">
+                        MK
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg">Michael Chen</h4>
+                        <p class="text-gray-600">Full Stack Developer @ Airbnb</p>
+                    </div>
+                </div>
+                <p class="text-gray-700 italic mb-6">
+                    "The project-based approach helped me build an impressive portfolio. The mentorship program is exceptional - my mentor helped me negotiate a 40% higher salary!"
+                </p>
+                <div class="text-yellow-400">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+            
+            <div class="testimonial-card p-8 shadow-lg">
+                <div class="flex items-center mb-6">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-r from-purple-400 to-purple-600 flex items-center justify-center text-white font-bold text-xl mr-4">
+                        AP
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg">Alex Patel</h4>
+                        <p class="text-gray-600">Data Scientist @ Amazon</p>
+                    </div>
+                </div>
+                <p class="text-gray-700 italic mb-6">
+                    "As a career-changer, I was nervous about learning to code. Programix made it accessible and fun. The community support kept me motivated throughout!"
+                </p>
+                <div class="text-yellow-400">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-12 flex justify-center space-x-4">
+            <button class="w-3 h-3 rounded-full bg-blue-600"></button>
+            <button class="w-3 h-3 rounded-full bg-gray-300"></button>
+            <button class="w-3 h-3 rounded-full bg-gray-300"></button>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="py-20 bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+    <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">Start Your Coding Journey Today! 🚀</h2>
+            <p class="text-xl opacity-90 max-w-2xl mx-auto">Get in touch with us for a free consultation session</p>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-12">
+            <div>
+                <h3 class="text-2xl font-bold mb-6">Get In Touch</h3>
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="bg-white/20 p-3 rounded-xl mr-4">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Our Location</h4>
+                            <p>140km Tech Street,  Kigali=>Mahama</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-white/20 p-3 rounded-xl mr-4">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Phone Number</h4>
+                            <p>0790832144</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="bg-white/20 p-3 rounded-xl mr-4">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Email Address</h4>
+                            <p>hello@programix.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-10">
+                    <h4 class="text-xl font-bold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://facebook.com" target="_blank" class="social-icon bg-white/20 hover:bg-blue-500">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="social-icon bg-white/20 hover:bg-blue-400">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" class="social-icon bg-white/20 hover:bg-pink-500">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="social-icon bg-white/20 hover:bg-blue-700">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl">
+                <h3 class="text-2xl font-bold mb-6">Send us a Message</h3>
+                <form id="contactForm">
+                    <div class="mb-6">
+                        <input type="text" id="name" placeholder="Your Name" 
+                               class="w-full p-4 rounded-xl bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white">
+                    </div>
+                    <div class="mb-6">
+                        <input type="email" id="email" placeholder="Your Email" 
+                               class="w-full p-4 rounded-xl bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white">
+                    </div>
+                    <div class="mb-6">
+                        <select id="course" class="w-full p-4 rounded-xl bg-white/20 border border-white/30 text-white focus:outline-none focus:ring-2 focus:ring-white">
+                            <option value="" disabled selected>Select Course Interest</option>
+                            <option value="fullstack">Full Stack Development</option>
+                            <option value="python">Python & Data Science</option>
+                            <option value="mobile">Mobile App Development</option>
+                            <option value="web">Web Development</option>
+                        </select>
+                    </div>
+                    <div class="mb-8">
+                        <textarea id="message" rows="4" placeholder="Your Message" 
+                                  class="w-full p-4 rounded-xl bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-white"></textarea>
+                    </div>
+                    <button type="button" onclick="sendMessage()" class="w-full bg-white text-blue-600 py-4 rounded-xl font-bold text-lg hover:bg-gray-100 hover-lift">
+                        <i class="fas fa-paper-plane mr-2"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-gray-900 text-gray-300 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-12 mb-12">
+            <!-- Company Info -->
+            <div>
+                <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                    <i class="fas fa-code mr-3 text-blue-400"></i>Programix
+                </h3>
+                <p class="mb-6">
+                    Transforming lives through coding education. Join thousands who have <br>&copy;This website created by Senior developer Jeanclaude TUYISHIMIRE
